@@ -163,11 +163,7 @@ body.nav-open .callbar { display: none; }
 .breadcrumb .sep { color: #5F7288; }
 
 /* ---------- 상권정보 (소상공인365 오픈API 연동) ---------- */
-.page-hero.ph-slim { padding: clamp(1.4rem, 3.5vw, 2rem) 0 clamp(1.2rem, 3vw, 1.6rem); }
-.page-hero.ph-slim .eyebrow { margin-bottom: 0.4rem; }
-.page-hero.ph-slim h1 { font-size: clamp(1.4rem, 3.4vw, 1.9rem); }
-.page-hero.ph-slim .lede { margin-top: 0.55rem; max-width: none; font-size: 0.92rem; }
-.mk-sec { padding-top: clamp(1.2rem, 3vw, 1.8rem); }
+.mk-guide { margin: 0 0 1.1rem; color: var(--muted); font-size: 0.95rem; }
 .mk-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
 @media (min-width: 640px) { .mk-tabs { grid-template-columns: repeat(4, 1fr); } }
 @media (min-width: 1024px) { .mk-tabs { grid-template-columns: repeat(6, 1fr); } }
