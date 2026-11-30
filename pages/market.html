@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상권정보 | 효율경영자문(주)</title>
+<meta name="description" content="소상공인시장진흥공단 소상공인365 오픈API를 연동한 상권정보 화면. 간단분석, 상세분석, 매출 추이, 업소·업력 현황, 상권지도 등 11종.">
+<meta property="og:title" content="상권정보 | 효율경영자문(주)">
+<meta property="og:description" content="소상공인시장진흥공단 소상공인365 오픈API를 연동한 상권정보 화면. 간단분석, 상세분석, 매출 추이, 업소·업력 현황, 상권지도 등 11종.">
+<meta property="og:site_name" content="효율경영자문(주)">
+<link rel="stylesheet" href="../assets/fonts/pretendard/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../index.html"><img src="../assets/img/logo-color.png" alt="효율경영자문(주)" width="278" height="72"></a>
+    <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="gnb" aria-label="주 메뉴">
+      <ul>
+        <li><a href="about.html">회사소개</a>
+          <ul class="sub">
+            <li><a href="about.html">인사말</a></li>
+            <li><a href="history.html">연혁</a></li>
+          </ul>
+        </li>
+        <li><a href="consulting.html">사업부문</a>
+          <ul class="sub">
+            <li><a href="consulting.html">컨설팅 부문</a></li>
+            <li><a href="advisory.html">경영자문 부문</a></li>
+            <li><a href="diagnosis.html">기업진단 부문</a></li>
+            <li><a href="certification.html">기업인증 부문</a></li>
+            <li><a href="finance.html">자금조달 부문</a></li>
+          </ul>
+        </li>
+        <li><a href="gallery.html">전문인력</a>
+          <ul class="sub">
+            <li><a href="gallery.html">전문인력 소개</a></li>
+            <li><a href="jaemin.html">변재민 경영지도사</a></li>
+            <li><a href="ha.html">하철수 경영지도사</a></li>
+            <li><a href="ms.html">곽민식 경영지도사</a></li>
+            <li><a href="lee.html">이태휘 경영지도사</a></li>
+            <li><a href="park.html">박상석 경영지도사</a></li>
+            <li><a href="moon.html">문원식 경영지도사</a></li>
+            <li><a href="kim.html">김민지 컨설턴트</a></li>
+          </ul>
+        </li>
+        <li><a href="cases.html">함께한 기업</a></li>
+        <li><a href="insights.html">인사이트</a></li>
+        <li class="active"><a aria-current="page" href="market.html">상권정보</a></li>
+        <li><a href="news.html">공지사항</a>
+          <ul class="sub">
+            <li><a href="news.html">공지사항</a></li>
+            <li><a href="consult.html">상담문의</a></li>
+            <li><a href="map.html">찾아오는길</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-hero ph-slim">
+    <div class="wrap">
+      <p class="eyebrow">Market Data</p>
+      <h1>상권정보</h1>
+      <p class="lede">소상공인시장진흥공단 「소상공인365」 오픈API를 연동한 상권정보 화면입니다. 분석 종류를 고른 뒤 지역과 업종을 선택하면 해당 상권의 통계를 확인할 수 있습니다.</p>
+    </div>
+  </div>
+
+  <section class="bg-surface mk-sec">
+    <div class="wrap">
+      <nav class="mk-tabs" id="mk-tabs" aria-label="상권정보 분석 종류">
+        <a href="#simple" data-route="simple">간단분석</a>
+        <a href="#detail" data-route="detail">상세분석</a>
+        <a href="#slsIdex" data-route="slsIdex">점포당 매출액 추이</a>
+        <a href="#storSttus" data-route="storSttus">업소현황</a>
+        <a href="#stcarSttus" data-route="stcarSttus">업력현황</a>
+        <a href="#startupPublic" data-route="startupPublic">상권지도</a>
+        <a href="#hpReport" data-route="hpReport">테마상권 분석</a>
+        <a href="#delivery" data-route="delivery">배달분석</a>
+        <a href="#tour" data-route="tour">관광 축제 정보</a>
+        <a href="#weather" data-route="weather">창업기상도</a>
+        <a href="#snsAnaly" data-route="snsAnaly">SNS 분석</a>
+      </nav>
+      <div class="mk-meta">
+        <span id="mk-cur">현재 화면: 간단분석</span>
+        <span>자료 제공: 소상공인시장진흥공단 소상공인365 (오픈API)</span>
+      </div>
+      <iframe class="mk-frame" id="mk-frame" title="소상공인365 오픈API 연동 화면" referrerpolicy="strict-origin-when-cross-origin" allow="geolocation"></iframe>
+      <p class="mk-wait" id="mk-wait" hidden>이 분석 화면은 소상공인365 오픈API 인증키가 적용된 운영 사이트(www.hyoyul.co.kr)에서 표시됩니다.</p>
+      <p class="fine">자료 제공: 소상공인시장진흥공단 소상공인365 (오픈API). 통계는 참고용이며 인용 시 출처와 기준월을 표기합니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <img class="footer-logo" src="../assets/img/logo-white.png" alt="효율경영자문(주)" width="278" height="72">
+    <nav class="footer-nav" aria-label="푸터 메뉴">
+      <a href="../index.html">홈</a>
+      <a href="about.html">회사소개</a>
+      <a href="#none">이용약관</a>
+      <a href="#none">개인정보처리방침</a>
+    </nav>
+    <p class="footer-info">
+      <span>대표이사 변재민</span>
+      <span>사업자등록번호 188-81-02312</span>
+      <span>중소기업상담회사 제2021-644호</span><br>
+      <span>충북 청주시 서원구 산남로62번길 35, 미소시티II 4층 405호</span><br>
+      <span>TEL 043-294-0428</span>
+      <span>FAX 0303-3441-0743</span>
+      <span>EMAIL hyoyul0428@naver.com</span>
+    </p>
+    <span class="footer-copy">COPYRIGHT © HYOYUL MANAGEMENT CONSULTING. ALL RIGHTS RESERVED.</span>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a href="tel:043-294-0428">전화 상담</a>
+  <a href="consult.html">문의 남기기</a>
+</div>
+
+<script src="../assets/js/site.js"></script>
+<script id="sbiz-keys" type="application/json">__SBIZ365_KEYS_JSON__</script>
+<script>
+// 소상공인365 오픈API 연동: 탭(해시)마다 iframe 주소를 바꾼다. 인증키는 배포 시 주입된다.
+(function () {
+  var BASE = 'https://bigdata.sbiz.or.kr/#/openApi/';
+  var keys = {};
+  try { keys = JSON.parse(document.getElementById('sbiz-keys').textContent) || {}; } catch (e) { keys = {}; }
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('#mk-tabs a'));
+  var frame = document.getElementById('mk-frame');
+  var wait = document.getElementById('mk-wait');
+  var cur = document.getElementById('mk-cur');
+  function show() {
+    var want = location.hash.slice(1);
+    var tab = tabs.filter(function (t) { return t.dataset.route === want; })[0] || tabs[0];
+    tabs.forEach(function (t) {
+      if (t === tab) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+    });
+    cur.textContent = '현재 화면: ' + tab.textContent;
+    var key = keys[tab.dataset.route];
+    if (key) {
+      wait.hidden = true; frame.hidden = false;
+      // 해시만 다른 주소는 iframe이 다시 불러오지 않으므로 비운 뒤 교체한다
+      var url = BASE + tab.dataset.route + '?certKey=' + key;
+      if (frame.dataset.url !== url) {
+        frame.dataset.url = url;
+        frame.src = 'about:blank';
+        setTimeout(function () { frame.src = url; }, 30);
+      }
+    } else {
+      frame.hidden = true; frame.removeAttribute('src'); frame.dataset.url = '';
+      wait.hidden = false;
+    }
+  }
+  window.addEventListener('hashchange', show);
+  show();
+})();
+</script>
+
+
+</body>
+</html>

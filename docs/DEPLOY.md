@@ -4,7 +4,7 @@
 
 ## 0. 구조 요약
 
-- 호스팅: GitHub Pages (무료). main 브랜치에 푸시하면 1~2분 내 자동 반영
+- 호스팅: GitHub Pages (무료). main 브랜치에 푸시하면 1~2분 내 자동 반영 (상권정보 키 주입 설정은 4장)
 - 도메인: 가비아 DNS를 GitHub로 향하게 변경 (아래 표)
 - 상담 폼: Formspree 연동 준비 완료, 폼 ID만 교체하면 hyoyul0428@naver.com으로 접수 메일 수신
 - 폰트·이미지: 저장소에 셀프호스팅 완료, 외부 의존 없음
@@ -65,7 +65,29 @@ My가비아 → 도메인 → hyoyul.co.kr → 관리 → DNS 정보 → DNS 관
 - [ ] 인사이트 칼럼 8편·FAQ 검수
 - [ ] 네이버 서치어드바이저·구글 서치콘솔 등록 (검색 노출, 선택)
 
-## 4. 문제가 생기면
+## 4. 상권정보 페이지 (소상공인365 오픈API 연동)
+
+- 페이지: `pages/market.html` (https://www.hyoyul.co.kr/pages/market.html). 탭 11개가 해시 주소(#simple 등)로 구분되고, 탭마다 소상공인365 화면을 iframe 으로 연동한다.
+- 인증키는 저장소에 없다. 저장소의 `market.html` 에는 자리표시자만 있고, 배포 워크플로(`.github/workflows/deploy-pages.yml`)가 GitHub Actions 시크릿 `SBIZ365_KEYS_JSON` 을 읽어 **배포 산출물에만** 주입한다(`tools/inject_sbiz_keys.py`, 키 값은 로그에 출력하지 않음).
+- 키가 주입되지 않은 상태에서는 탭마다 "연동 대기" 안내만 보인다.
+
+### 최초 1회 설정
+
+1. 저장소 → Settings → Secrets and variables → Actions → New repository secret
+   - Name: `SBIZ365_KEYS_JSON`
+   - Secret: PC 의 `~/.sbiz365_api.json` 파일 내용 전체를 붙여 넣는다
+2. 저장소 → Settings → Pages → Build and deployment → Source 를 **GitHub Actions** 로 변경 (커스텀 도메인·HTTPS 설정은 유지된다)
+3. 저장소 → Actions → "Deploy site to GitHub Pages" → Run workflow (main)
+4. 실행 로그의 "주입한 라우트 11/11개" 확인 후, 국내 브라우저로 11개 탭 확인
+
+Source 를 바꾼 뒤에는 main 에 푸시될 때마다 이 워크플로가 키를 주입해 배포한다. Source 가 "Deploy from a branch" 인 동안에는 워크플로가 배포를 건너뛰고 기존 방식으로 게시된다(상권정보는 연동 대기 상태).
+
+### 키 교체·만료
+
+- 키가 바뀌면 시크릿 값만 새 파일 내용으로 갱신하고 워크플로를 다시 실행한다. 코드 수정은 필요 없다.
+- 임시승인 기간(2026-09-10 ~ 12-30) 이후 정식승인 키를 받으면 같은 방법으로 교체한다.
+
+## 5. 문제가 생기면
 
 - 사이트가 안 뜸: GitHub 저장소 → Actions 탭에서 pages-build-deployment 실패 여부 확인
 - 도메인 접속 안 됨: 가비아 DNS 레코드 값과 위 표 대조, 전파 대기 (최대 48시간)
