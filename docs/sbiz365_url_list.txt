@@ -1,0 +1,11 @@
+간단분석 | https://www.hyoyul.co.kr/pages/market.html#simple
+상세분석 | https://www.hyoyul.co.kr/pages/market.html#detail
+점포당 매출액 추이 | https://www.hyoyul.co.kr/pages/market.html#slsIdex
+업소현황 | https://www.hyoyul.co.kr/pages/market.html#storSttus
+업력현황 | https://www.hyoyul.co.kr/pages/market.html#stcarSttus
+상권지도 | https://www.hyoyul.co.kr/pages/market.html#startupPublic
+테마상권 분석 | https://www.hyoyul.co.kr/pages/market.html#hpReport
+배달분석 | https://www.hyoyul.co.kr/pages/market.html#delivery
+관광 축제 정보 | https://www.hyoyul.co.kr/pages/market.html#tour
+창업기상도 | https://www.hyoyul.co.kr/pages/market.html#weather
+SNS 분석 | https://www.hyoyul.co.kr/pages/market.html#snsAnaly

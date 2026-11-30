@@ -162,6 +162,29 @@ body.nav-open .callbar { display: none; }
 .breadcrumb a:hover { color: #fff; }
 .breadcrumb .sep { color: #5F7288; }
 
+/* ---------- 상권정보 (소상공인365 오픈API 연동) ---------- */
+.page-hero.ph-slim { padding: clamp(1.4rem, 3.5vw, 2rem) 0 clamp(1.2rem, 3vw, 1.6rem); }
+.page-hero.ph-slim .eyebrow { margin-bottom: 0.4rem; }
+.page-hero.ph-slim h1 { font-size: clamp(1.4rem, 3.4vw, 1.9rem); }
+.page-hero.ph-slim .lede { margin-top: 0.55rem; max-width: none; font-size: 0.92rem; }
+.mk-sec { padding-top: clamp(1.2rem, 3vw, 1.8rem); }
+.mk-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+@media (min-width: 640px) { .mk-tabs { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1024px) { .mk-tabs { grid-template-columns: repeat(6, 1fr); } }
+.mk-tabs a {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 46px; padding: 0.55rem 0.5rem; background: var(--paper);
+  font-size: 0.88rem; font-weight: 500; color: var(--muted); text-decoration: none; word-break: keep-all;
+  transition: background 140ms ease, color 140ms ease;
+}
+.mk-tabs a:hover { background: var(--surface); color: var(--navy); }
+.mk-tabs a[aria-current="page"] { background: var(--surface); color: var(--navy); font-weight: 700; box-shadow: inset 0 -3px 0 var(--navy); }
+.mk-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.3rem 1rem; padding: 0.6rem 0.15rem; font-size: 0.8rem; color: var(--muted); }
+.mk-meta #mk-cur { color: var(--navy); font-weight: 600; }
+.mk-frame { display: block; width: 100%; height: 820px; border: 1px solid var(--rule); background: var(--paper); }
+.mk-frame[hidden], .mk-wait[hidden] { display: none; }
+.mk-wait { margin: 0; padding: 3.5rem 1.5rem; border: 1px solid var(--rule); background: var(--paper); text-align: center; color: var(--muted); font-size: 0.92rem; }
+
 /* ---------- page hero 사진 변형 ---------- */
 .page-hero.ph-img {
   background-repeat: no-repeat;
