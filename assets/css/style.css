@@ -32,6 +32,8 @@ body {
   font-family: var(--sans);
   font-size: 16px;
   line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; }
@@ -207,7 +209,7 @@ body.nav-open .callbar { display: none; }
   background-size: min(420px, 42vw) auto, cover, cover;
   color: #F2F5F9; border-bottom: 3px solid var(--accent);
 }
-.hero-inner { padding: clamp(4.5rem, 12vw, 8rem) 0 clamp(3.5rem, 9vw, 6rem); }
+.hero-inner { padding-top: clamp(4.5rem, 12vw, 8rem); padding-bottom: clamp(3.5rem, 9vw, 6rem); }
 .hero .eyebrow {
   font-family: var(--mono); font-size: 0.72rem; font-weight: 500;
   letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-soft); margin: 0 0 1.4rem;
@@ -470,6 +472,13 @@ a.pro-card:hover { border-color: var(--navy); transform: translateY(-3px); box-s
   border-bottom: 1px solid var(--rule); white-space: nowrap;
 }
 .table-wrap tbody tr:last-child td { border-bottom: none; }
+.table-wrap table.kv th { width: 180px; }
+@media (max-width: 640px) {
+  .table-wrap table.kv { min-width: 0; }
+  .table-wrap table.kv th { width: 5.6em; white-space: nowrap; }
+  .table-wrap table.kv th, .table-wrap table.kv td { padding: 0.8rem 0.9rem; }
+  .table-wrap table.kv td { overflow-wrap: anywhere; }
+}
 .table-wrap tbody tr:hover td { background: var(--shade); }
 
 /* ---------- 정보 목록 (연락처 등) ---------- */
