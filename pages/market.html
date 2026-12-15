@@ -90,9 +90,11 @@
   <section class="bg-surface">
     <div class="wrap">
       <p class="mk-guide">분석 종류를 고른 뒤 지역과 업종을 선택하면 해당 상권의 통계를 확인할 수 있습니다. 지표를 읽는 방법은 경영 칼럼 <a href="insights.html#col-market-1">「창업 전에 확인할 상권 지표 세 가지」</a>에 정리했습니다.</p>
+      <div class="mk-stage" id="mk-stage">
       <div class="mk-pick" id="mk-pick">
         <label for="mk-select">분석 종류</label>
         <select id="mk-select"></select>
+        <button type="button" class="mk-close" id="mk-close">닫기</button>
       </div>
       <nav class="mk-tabs" id="mk-tabs" aria-label="상권정보 분석 종류">
         <a href="#simple" data-route="simple">간단분석</a>
@@ -107,12 +109,15 @@
         <a href="#weather" data-route="weather">창업기상도</a>
         <a href="#snsAnaly" data-route="snsAnaly">SNS 분석</a>
       </nav>
+      <button type="button" class="mk-fullbtn" id="mk-fullbtn">전체 화면으로 보기</button>
+      <p class="mk-hint">전체 화면에서 휴대폰을 가로로 돌리면 분석 화면을 넓게 볼 수 있습니다.</p>
       <div class="mk-meta">
         <span id="mk-cur">현재 화면: 간단분석</span>
         <span>자료 제공: 소상공인시장진흥공단 소상공인365 (오픈API)</span>
       </div>
       <iframe class="mk-frame" id="mk-frame" title="소상공인365 오픈API 연동 화면" referrerpolicy="strict-origin-when-cross-origin" allow="geolocation"></iframe>
       <p class="mk-wait" id="mk-wait" hidden>이 분석 화면은 소상공인365 오픈API 인증키가 적용된 운영 사이트(www.hyoyul.co.kr)에서 표시됩니다.</p>
+      </div>
       <p class="fine">자료 제공: 소상공인시장진흥공단 소상공인365 (오픈API). 통계는 참고용이며 인용 시 출처와 기준월을 표기합니다.</p>
     </div>
   </section>
@@ -177,6 +182,24 @@
   });
   select.addEventListener('change', function () { location.hash = select.value; });
   pick.parentNode.classList.add('mk-js');
+  // 전체 화면 보기: 분석 화면이 휴대폰 화면 전체를 쓰게 한다 (iframe 은 옮기지 않아 다시 불러오지 않는다)
+  var stage = document.getElementById('mk-stage');
+  function setFull(on) {
+    stage.classList.toggle('mk-full', on);
+    document.body.classList.toggle('mk-lock', on);
+    try {
+      if (on && stage.requestFullscreen) { var p = stage.requestFullscreen(); if (p && p.catch) p.catch(function () {}); }
+      if (!on && document.fullscreenElement) { var q = document.exitFullscreen(); if (q && q.catch) q.catch(function () {}); }
+    } catch (e) {}
+  }
+  document.getElementById('mk-fullbtn').addEventListener('click', function () { setFull(true); });
+  document.getElementById('mk-close').addEventListener('click', function () { setFull(false); });
+  document.addEventListener('fullscreenchange', function () {
+    if (!document.fullscreenElement && stage.classList.contains('mk-full')) setFull(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && stage.classList.contains('mk-full')) setFull(false);
+  });
   function show() {
     var want = location.hash.slice(1);
     var tab = tabs.filter(function (t) { return t.dataset.route === want; })[0] || tabs[0];

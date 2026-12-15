@@ -179,10 +179,31 @@ body.nav-open .callbar { display: none; }
   background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23113A68' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 0.95rem center;
   -webkit-appearance: none; appearance: none; font-family: inherit; font-size: 1rem; font-weight: 600; color: var(--navy);
 }
+.mk-close, .mk-fullbtn, .mk-hint { display: none; }
+.mk-close, .mk-fullbtn { border: 1px solid var(--navy); border-radius: 0; background: var(--navy); color: #fff; font-family: inherit; font-weight: 600; cursor: pointer; }
+@media (max-width: 1023.98px) {
+  .mk-js .mk-fullbtn { display: block; width: 100%; height: 2.9rem; margin-top: 0.7rem; font-size: 0.95rem; }
+  .mk-js .mk-hint { display: block; margin: 0.5rem 0 0; font-size: 0.8rem; color: var(--muted); }
+}
 @media (max-width: 639.98px) {
   .mk-js .mk-pick { display: flex; align-items: center; gap: 0.9rem; }
   .mk-js .mk-tabs, .mk-js #mk-cur { display: none; }
+  /* 분석 화면은 좌우 여백 없이 화면 폭 전체를 쓰고, 한 화면 높이에 맞춘다 */
+  .mk-js .mk-frame, .mk-js .mk-wait { width: calc(100% + 3rem); margin-left: -1.5rem; margin-right: -1.5rem; border-left: 0; border-right: 0; }
+  .mk-js .mk-frame { height: 70vh; height: clamp(440px, calc(100dvh - 150px), 820px); }
 }
+/* 전체 화면 보기 */
+.mk-stage.mk-full {
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 2000; display: flex; flex-direction: column; background: var(--surface);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.mk-stage.mk-full .mk-pick { display: flex; flex: none; align-items: center; gap: 0.5rem; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--rule); }
+.mk-stage.mk-full .mk-pick label { display: none; }
+.mk-stage.mk-full .mk-pick select { height: 2.6rem; }
+.mk-stage.mk-full .mk-close { display: block; flex: none; height: 2.6rem; padding: 0 1.1rem; font-size: 0.92rem; }
+.mk-stage.mk-full .mk-tabs, .mk-stage.mk-full .mk-meta, .mk-stage.mk-full .mk-fullbtn, .mk-stage.mk-full .mk-hint { display: none; }
+.mk-stage.mk-full .mk-frame, .mk-stage.mk-full .mk-wait { flex: 1 1 auto; min-height: 0; width: 100%; height: auto; margin: 0; border: 0; }
+body.mk-lock { overflow: hidden; }
 .mk-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
 @media (min-width: 640px) { .mk-tabs { grid-template-columns: repeat(4, 1fr); } }
 @media (min-width: 1024px) { .mk-tabs { grid-template-columns: repeat(6, 1fr); } }
