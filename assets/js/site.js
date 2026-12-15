@@ -43,6 +43,15 @@
     targets.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
   }
 
+  // 주소에 #글번호가 있으면 해당 칼럼을 펼쳐서 보여 준다
+  var openByHash = function () {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ block: 'center' }); }
+  };
+  openByHash();
+  window.addEventListener('hashchange', openByHash);
+
   // 상담 폼: Formspree로 발송, 이메일 알림 수신
   var form = document.querySelector('form.form');
   if (form) {

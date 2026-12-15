@@ -165,7 +165,13 @@ body.nav-open .callbar { display: none; }
 .breadcrumb .sep { color: #5F7288; }
 
 /* ---------- 상권정보 (소상공인365 오픈API 연동) ---------- */
+.sec-tabs { background: var(--surface); border-bottom: 1px solid var(--rule); }
+.sec-tabs .wrap { display: flex; gap: clamp(1.4rem, 4vw, 2.4rem); }
+.sec-tabs a { display: block; padding: 1.05rem 0.15rem; font-size: 0.98rem; font-weight: 600; color: var(--muted); text-decoration: none; }
+.sec-tabs a:hover { color: var(--navy); }
+.sec-tabs a[aria-current="page"] { color: var(--navy); font-weight: 700; box-shadow: inset 0 -3px 0 var(--navy); }
 .mk-guide { margin: 0 0 1.1rem; color: var(--muted); font-size: 0.95rem; }
+.mk-guide a { color: var(--navy); font-weight: 600; text-underline-offset: 3px; }
 .mk-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
 @media (min-width: 640px) { .mk-tabs { grid-template-columns: repeat(4, 1fr); } }
 @media (min-width: 1024px) { .mk-tabs { grid-template-columns: repeat(6, 1fr); } }
@@ -420,6 +426,7 @@ a.pro-card:hover { border-color: var(--navy); transform: translateY(-3px); box-s
 .notice-list .nt { font-weight: 600; font-size: 0.96rem; }
 .notice-list details[open] .nt { color: var(--navy); }
 .notice-list .nb { padding: 0 1.2rem 1.3rem; font-size: 0.92rem; line-height: 1.75; color: var(--muted); max-width: 72ch; margin: 0; }
+.notice-list .nb a { color: var(--navy); font-weight: 600; text-underline-offset: 3px; }
 
 /* ---------- 프로필 재구성 ---------- */
 .profile-head { display: flex; gap: clamp(1.5rem, 3.5vw, 2.75rem); align-items: center; flex-wrap: wrap; margin-bottom: 2.25rem; }

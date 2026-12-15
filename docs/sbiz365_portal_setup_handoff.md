@@ -6,7 +6,7 @@
 
 ## 0. 현재 상태 (끝난 것)
 
-- 페이지: https://www.hyoyul.co.kr/pages/market.html (상단 메뉴 「상권정보」). 탭 11개, 탭마다 고유 해시 주소.
+- 페이지: https://www.hyoyul.co.kr/pages/market.html (상단 메뉴 「인사이트 > 상권정보」, 2026-12-15 메뉴 위치 변경. 주소는 그대로). 탭 11개, 탭마다 고유 해시 주소.
 - 저장소 `JAEMIN-BYEON/Hyoyul-homepage` main 에 병합 완료(PR #11).
   - `pages/market.html`: 키 자리에 자리표시자 `__SBIZ365_KEYS_JSON__` 만 있음
   - `.github/workflows/deploy-pages.yml`: 배포 시 시크릿을 읽어 배포 산출물에만 키 주입
