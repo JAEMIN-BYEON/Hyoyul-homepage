@@ -69,7 +69,7 @@
 | 10 | 창업기상도 | https://www.hyoyul.co.kr/pages/market.html#weather |
 | 11 | SNS 분석 | https://www.hyoyul.co.kr/pages/market.html#snsAnaly |
 
-3. 모바일 폭(브라우저 창을 400px 안팎으로 줄임)에서도 탭이 2열로 줄바꿈되어 눌리는지 본다.
+3. 모바일 폭(브라우저 창을 400px 안팎으로 줄임)에서는 탭 대신 「분석 종류」 선택 상자가 나온다. 항목을 바꾸면 주소의 `#라우트`와 화면이 함께 바뀌는지 본다.
 
 화면이 안 뜰 때 보는 순서:
 
