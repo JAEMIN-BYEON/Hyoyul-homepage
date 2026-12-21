@@ -34,8 +34,15 @@ body {
   line-height: 1.7;
   word-break: keep-all;
   overflow-wrap: break-word;
+  text-wrap: pretty;
   -webkit-font-smoothing: antialiased;
 }
+/* 줄바꿈: 제목은 줄 길이를 고르게, 본문은 끝줄에 낱말 하나만 남지 않게 */
+h1, h2, h3, h4, summary .nt, .lede { text-wrap: balance; }
+.card p, .card-body p, .hist-list li, .mini-tl li, .need, .steps li, .cta-band p, .hero p, .sec-head p { text-wrap: balance; }
+.nw { white-space: nowrap; }
+@media (max-width: 767.98px) { br.br-pc { display: none; } }
+
 img { max-width: 100%; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -459,6 +466,13 @@ a.pro-card:hover { border-color: var(--navy); transform: translateY(-3px); box-s
 .notice-list details[open] .nt { color: var(--navy); }
 .notice-list .nb { padding: 0 1.2rem 1.3rem; font-size: 0.92rem; line-height: 1.75; color: var(--muted); max-width: 72ch; margin: 0; }
 .notice-list .nb a { color: var(--navy); font-weight: 600; text-underline-offset: 3px; }
+@media (max-width: 639.98px) {
+  /* 좁은 화면에서는 분류(날짜)를 제목 위에 두어 제목이 화면 폭을 다 쓰게 한다 */
+  .notice-list summary { flex-wrap: wrap; gap: 0.15rem 1rem; padding: 1rem 0.9rem; }
+  .notice-list .nd { flex: 0 0 100%; width: auto; text-align: left; }
+  .notice-list .nt { flex: 1 1 0; min-width: 0; }
+  .notice-list .nb { padding: 0 0.9rem 1.2rem; }
+}
 
 /* ---------- 프로필 재구성 ---------- */
 .profile-head { display: flex; gap: clamp(1.5rem, 3.5vw, 2.75rem); align-items: center; flex-wrap: wrap; margin-bottom: 2.25rem; }
@@ -586,8 +600,8 @@ a.pro-card:hover { border-color: var(--navy); transform: translateY(-3px); box-s
 .footer-nav a { color: #B8C4D2; text-decoration: none; }
 .footer-nav a:hover { color: #fff; }
 .footer-info { font-size: 0.82rem; line-height: 1.9; margin: 0; }
-.footer-info span { display: inline-block; margin-right: 1.4rem; }
-.footer-copy { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; color: #5F7288; }
+.footer-info > span { display: inline-block; margin-right: 1.4rem; text-wrap: balance; }
+.footer-copy { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; color: #5F7288; text-wrap: balance; }
 
 /* ---------- 모바일 하단 통화바 ---------- */
 .callbar {
