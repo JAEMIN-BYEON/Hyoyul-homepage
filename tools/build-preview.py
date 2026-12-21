@@ -7,6 +7,10 @@ CSS 안의 url("../img/…") 배경 이미지도 __IMG__ 토큰으로 바꿔야
 프리뷰에서 히어로 배경이 살아난다. 저장소 루트에서 실행.
 """
 import re, os, glob, json, base64, mimetypes
+import subprocess, sys
+
+# 미리보기를 만들기 전에 줄바꿈 다듬기(tools/typeset.py)를 먼저 돌린다. 여러 번 돌려도 결과가 같다.
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'typeset.py')], check=True)
 
 def esc(s):
     return s.replace('</', '<\\/')
