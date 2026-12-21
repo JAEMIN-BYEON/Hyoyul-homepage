@@ -618,6 +618,8 @@ a.pro-card:hover { border-color: var(--navy); transform: translateY(-3px); box-s
 .footer-nav a.fp { color: #fff; font-weight: 700; }
 .footer-info { font-size: 0.82rem; line-height: 1.9; margin: 0; }
 .footer-info > span { display: inline-block; margin-right: 1.4rem; text-wrap: balance; }
+.footer-info a { color: inherit; text-decoration: none; }
+.table-wrap td a { color: inherit; text-decoration: none; }
 .footer-copy { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; color: #5F7288; text-wrap: balance; }
 
 /* ---------- 모바일 하단 통화바 ---------- */
