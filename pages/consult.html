@@ -115,7 +115,11 @@
           <div class="field"><label for="f-msg">문의 내용</label><textarea id="f-msg" name="문의내용" placeholder="기업 현황과 문의 배경을 간략히 남겨주세요."></textarea></div>
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
           <input type="hidden" name="_subject" value="[홈페이지 상담문의] 새 문의가 접수되었습니다">
-          <label class="agree"><input type="checkbox" required><span>개인정보 수집&#8288;·&#8288;이용에 동의합니다. 수집 항목은 상담 회신 목적으로만 사용합니다.</span></label>
+          <div class="agree-box">
+            <p>수집 항목: 상호, 담당자명, 연락처, 문의분야, 문의 내용 / 이용 목적: 상담 문의 회신 / 보유 기간: 접수일부터 1년</p>
+            <p>동의를 거부할 수 있으며, 거부하시면 홈페이지 문의 접수가 제한됩니다. 이 경우 전화나 이메일로 문의해 주세요. 자세한 내용은 <a href="privacy.html">개인정보 처리방침</a>에서 확인할 수 있습니다.</p>
+          </div>
+          <label class="agree"><input type="checkbox" required><span>개인정보 수집과 이용에 동의합니다. (필수)</span></label>
           <button class="btn-submit" type="submit">문의 보내기</button>
           <p class="form-status" role="status" aria-live="polite" hidden></p>
         </form>
@@ -168,8 +172,7 @@
     <nav class="footer-nav" aria-label="푸터 메뉴">
       <a href="../index.html">홈</a>
       <a href="about.html">회사소개</a>
-      <a href="#none">이용약관</a>
-      <a href="#none">개인정보처리방침</a>
+      <a class="fp" href="privacy.html">개인정보 처리방침</a>
     </nav>
     <p class="footer-info">
       <span>대표이사 변재민</span>
