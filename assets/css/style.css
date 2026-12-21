@@ -525,12 +525,12 @@ a.pro-card:hover { border-color: var(--navy); transform: translateY(-3px); box-s
   border-bottom: 1px solid var(--rule); white-space: nowrap;
 }
 .table-wrap tbody tr:last-child td { border-bottom: none; }
-.table-wrap table.kv th { width: 180px; }
+.table-wrap table.kvt th { width: 180px; }
 @media (max-width: 640px) {
-  .table-wrap table.kv { min-width: 0; }
-  .table-wrap table.kv th { width: 5.6em; white-space: nowrap; }
-  .table-wrap table.kv th, .table-wrap table.kv td { padding: 0.8rem 0.9rem; }
-  .table-wrap table.kv td { overflow-wrap: anywhere; }
+  .table-wrap table.kvt { min-width: 0; }
+  .table-wrap table.kvt th { width: 5.6em; white-space: nowrap; }
+  .table-wrap table.kvt th, .table-wrap table.kvt td { padding: 0.8rem 0.9rem; }
+  .table-wrap table.kvt td { overflow-wrap: anywhere; }
 }
 .table-wrap tbody tr:hover td { background: var(--shade); }
 
@@ -561,6 +561,22 @@ a.pro-card:hover { border-color: var(--navy); transform: translateY(-3px); box-s
 .field textarea { min-height: 130px; resize: vertical; }
 .agree { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.84rem; color: var(--muted); }
 .agree input { margin-top: 0.28rem; accent-color: var(--navy); }
+.agree-box { padding: 0.9rem 1rem; border: 1px solid var(--rule); background: var(--paper); font-size: 0.82rem; line-height: 1.65; color: var(--muted); }
+.agree-box p { margin: 0; }
+.agree-box p + p { margin-top: 0.35rem; }
+.agree-box a { color: var(--navy); font-weight: 600; text-underline-offset: 3px; }
+
+/* ---------- 개인정보 처리방침 ---------- */
+.policy { max-width: 780px; }
+.policy-lead { margin: 0; padding: 1.2rem 1.3rem; border: 1px solid var(--rule); border-left: 3px solid var(--navy); background: var(--paper); font-size: 0.95rem; }
+.policy h2 { margin: 2.6rem 0 0.9rem; padding-top: 1.4rem; border-top: 1px solid var(--rule); font-size: 1.12rem; font-weight: 700; letter-spacing: -0.01em; color: var(--navy); text-wrap: wrap; }
+.policy p { margin: 0 0 0.8rem; font-size: 0.95rem; }
+.policy ul { margin: 0 0 0.8rem; padding-left: 1.15rem; font-size: 0.95rem; }
+.policy li { margin: 0.25rem 0; }
+.policy .table-wrap { margin: 0.4rem 0 1rem; }
+.policy table.kvt th { width: 200px; background: var(--shade); }
+.policy td a { color: var(--navy); text-decoration: none; font-weight: 500; }
+@media (max-width: 640px) { .policy table.kvt th { width: 7.6em; white-space: normal; } }
 .btn-submit {
   align-self: flex-start; background: var(--navy); color: #fff; border: none;
   font-family: var(--sans); font-weight: 700; font-size: 0.95rem;
@@ -599,6 +615,7 @@ a.pro-card:hover { border-color: var(--navy); transform: translateY(-3px); box-s
 .footer-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.6rem; font-size: 0.84rem; }
 .footer-nav a { color: #B8C4D2; text-decoration: none; }
 .footer-nav a:hover { color: #fff; }
+.footer-nav a.fp { color: #fff; font-weight: 700; }
 .footer-info { font-size: 0.82rem; line-height: 1.9; margin: 0; }
 .footer-info > span { display: inline-block; margin-right: 1.4rem; text-wrap: balance; }
 .footer-copy { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; color: #5F7288; text-wrap: balance; }
