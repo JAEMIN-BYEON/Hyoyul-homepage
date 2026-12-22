@@ -24,12 +24,13 @@ for f in ['index.html'] + sorted(glob.glob('pages/*.html')):
     html = re.sub(r'<link rel="stylesheet" href="(?:\.\./)?assets/fonts/pretendard/pretendardvariable-dynamic-subset\.css">', FONT_CDN, html)
     html = re.sub(r'<link rel="stylesheet" href="(?:\.\./)?assets/css/style\.css">', '<style>__CSS__</style>', html)
     html = re.sub(r'<script src="(?:\.\./)?assets/js/site\.js"(?: defer)?></script>', '<script>__JS__</script>', html)
-    html = re.sub(r'(?:\.\./)?assets/img/([A-Za-z0-9._/-]+)', r'__IMG__\1', html)
+    # 앞에 / 가 붙은 절대 주소(og:image 등)는 건드리지 않는다
+    html = re.sub(r'(?<![\w/])(?:\.\./)?assets/img/([A-Za-z0-9._/-]+)', r'__IMG__\1', html)
     pages[f] = html
 
 imgs = {}
 for p in glob.glob('assets/img/**/*.*', recursive=True):
-    if p.endswith('.md'):
+    if p.endswith('.md') or p.endswith('/og.jpg'):
         continue
     name = p[len('assets/img/'):]
     mime = mimetypes.guess_type(p)[0] or 'application/octet-stream'
@@ -37,6 +38,7 @@ for p in glob.glob('assets/img/**/*.*', recursive=True):
 
 css = open('assets/css/style.css').read()
 css = re.sub(r'url\("\.\./img/([A-Za-z0-9._/-]+)"\)', r'url("__IMG__\1")', css)
+css = re.sub(r'url\("\.\./(fonts/plex-mono/[^"]+)"\)', lambda m: 'url("data:font/woff2;base64,%s")' % base64.b64encode(open('assets/' + m.group(1), 'rb').read()).decode(), css)
 js = open('assets/js/site.js').read()
 
 src = open('docs/site-preview.html').read()
