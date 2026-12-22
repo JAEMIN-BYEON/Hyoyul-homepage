@@ -51,6 +51,12 @@ jobs:
         env:
           SBIZ365_KEYS_JSON: ${{ secrets.SBIZ365_KEYS_JSON }}
         run: python3 tools/inject_sbiz_keys.py _site/pages/market.html
+      - name: Version css and js
+        # 주소에 배포 버전을 붙여, 바뀐 스타일이 브라우저에 남은 예전 파일로 보이지 않게 한다
+        run: |
+          v="${GITHUB_SHA::8}"
+          find _site -name '*.html' -exec sed -i "s#assets/css/style\.css\"#assets/css/style.css?v=$v\"#; s#assets/js/site\.js\"#assets/js/site.js?v=$v\"#" {} +
+          grep -q "style.css?v=$v" _site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

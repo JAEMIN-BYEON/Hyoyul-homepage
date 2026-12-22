@@ -9,27 +9,40 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'sub-toggle';
-      btn.setAttribute('aria-label', '하위 메뉴 열기');
+      var name = li.querySelector('a').textContent;
+      btn.setAttribute('aria-label', name + ' 하위 메뉴 열기');
       btn.setAttribute('aria-expanded', 'false');
       btn.addEventListener('click', function (e) {
         e.stopPropagation();
         var open = li.classList.toggle('sub-open');
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', name + (open ? ' 하위 메뉴 닫기' : ' 하위 메뉴 열기'));
       });
       li.appendChild(btn);
     });
 
-    toggle.addEventListener('click', function () {
-      var open = gnb.classList.toggle('open');
+    var setMenu = function (open) {
+      gnb.classList.toggle('open', open);
       toggle.classList.toggle('open', open);
       document.body.classList.toggle('nav-open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
       if (open) {
         var act = gnb.querySelector('li.active');
-        if (act && act.querySelector('.sub')) act.classList.add('sub-open');
+        if (act && act.querySelector('.sub')) {
+          act.classList.add('sub-open');
+          var b = act.querySelector('.sub-toggle');
+          b.setAttribute('aria-expanded', 'true');
+          b.setAttribute('aria-label', act.querySelector('a').textContent + ' 하위 메뉴 닫기');
+        }
       }
+    };
+    toggle.addEventListener('click', function () { setMenu(!gnb.classList.contains('open')); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && gnb.classList.contains('open')) { setMenu(false); toggle.focus(); }
     });
+    // 메뉴를 연 채 화면이 넓어지면(가로로 돌림 등) 메뉴를 닫아 스크롤 잠금을 푼다
+    window.matchMedia('(min-width: 960px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
   }
 
   // 스크롤 리빌 (reduced-motion 사용자는 CSS에서 즉시 표시)
