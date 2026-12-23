@@ -44,7 +44,7 @@ My가비아 → 도메인 → hyoyul.co.kr → 관리 → DNS 정보 → DNS 관
 1. formspree.io 가입 (수신 메일 kmo5738@hyoyul.co.kr)
 2. New form 생성 → `https://formspree.io/f/xxxxxxxx` 형태의 ID 발급
 3. 발급 ID를 Claude에게 전달 → pages/consult.html의 `FORMSPREE_ID` 교체 후 푸시
-4. **개인정보 처리방침 함께 수정**: Formspree는 미국 서비스라 문의 내용이 국외로 넘어간다. 연동할 때 pages/privacy.html 5번 항목(위탁과 국외 이전)에 이전받는 자(Formspree, Inc.), 국가(미국), 항목, 목적, 보유 기간을 적고 시행일을 고친다. 지금 방침은 "위탁·국외 이전 없음"으로 되어 있다.
+4. 개인정보 처리방침 5번(위탁·국외 이전), 상담 폼의 국외 이전 동의, 공지사항은 연동과 함께 반영한다. 보유 기간 1년이 지난 문의는 메일함과 Formspree 양쪽에서 삭제한다.
 4. 첫 발송 시 Formspree 확인 메일에서 승인 → 이후 접수 건마다 메일 수신 (무료 월 50건)
 
 연동 전에는 폼 제출 시 전화·이메일 안내 문구가 표시됨 (공백 없음).
