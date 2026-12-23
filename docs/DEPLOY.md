@@ -6,7 +6,7 @@
 
 - 호스팅: GitHub Pages (무료). main 브랜치에 푸시하면 1~2분 내 자동 반영 (상권정보 키 주입 설정은 4장)
 - 도메인: 가비아 DNS를 GitHub로 향하게 변경 (아래 표)
-- 상담 폼: Formspree 연동 준비 완료, 폼 ID만 교체하면 hyoyul0428@naver.com으로 접수 메일 수신
+- 상담 폼: Formspree 연동 준비 완료, 폼 ID만 교체하면 kmo5478@hyoyul.co.kr으로 접수 메일 수신
 - 폰트·이미지: 저장소에 셀프호스팅 완료, 외부 의존 없음
 
 ## 1. 최초 배포 (1회)
@@ -41,7 +41,7 @@ My가비아 → 도메인 → hyoyul.co.kr → 관리 → DNS 정보 → DNS 관
 
 ### 1-4. 상담 폼 이메일 연동 (Formspree) — 약 5분
 
-1. formspree.io 가입 (수신 메일 hyoyul0428@naver.com)
+1. formspree.io 가입 (수신 메일 kmo5478@hyoyul.co.kr)
 2. New form 생성 → `https://formspree.io/f/xxxxxxxx` 형태의 ID 발급
 3. 발급 ID를 Claude에게 전달 → pages/consult.html의 `FORMSPREE_ID` 교체 후 푸시
 4. **개인정보 처리방침 함께 수정**: Formspree는 미국 서비스라 문의 내용이 국외로 넘어간다. 연동할 때 pages/privacy.html 5번 항목(위탁과 국외 이전)에 이전받는 자(Formspree, Inc.), 국가(미국), 항목, 목적, 보유 기간을 적고 시행일을 고친다. 지금 방침은 "위탁·국외 이전 없음"으로 되어 있다.
