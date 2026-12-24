@@ -273,6 +273,8 @@ body.mk-lock { overflow: hidden; }
 .hero h1 em { font-style: normal; color: var(--accent-soft); }
 .hero p { margin: 0 0 2.4rem; max-width: 48ch; color: #AEBCCC; font-size: 1.04rem; font-weight: 300; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.hero-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 2.2rem; margin: 2.6rem 0 0; padding: 1.2rem 0 0; max-width: 26rem; border-top: 1px solid rgba(255,255,255,0.18); font-size: 0.9rem; color: #C3CEDB; }
+.hero-facts b { margin-right: 0.5rem; font-size: 1.15rem; font-weight: 700; color: #fff; }
 
 .btn {
   display: inline-block; text-decoration: none; font-weight: 600; font-size: 0.95rem;
