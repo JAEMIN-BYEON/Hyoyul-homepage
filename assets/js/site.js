@@ -77,24 +77,20 @@
     };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (form.action.indexOf('FORMSPREE_ID') !== -1) {
-        setStatus('폼 발송이 아직 연동 전입니다. 전화(043-294-0428) 또는 이메일(kmo5738@hyoyul.co.kr)로 문의해 주세요.', false);
-        return;
-      }
       var btn = form.querySelector('.btn-submit');
+      if (btn && btn.disabled) return;
+      if (status) status.hidden = true;
       if (btn) { btn.disabled = true; btn.textContent = '보내는 중…'; }
       fetch(form.action, {
         method: 'POST',
         body: new FormData(form),
         headers: { Accept: 'application/json' }
       }).then(function (res) {
-        if (res.ok) {
-          form.reset();
-          setStatus('문의가 접수되었습니다. 담당 경영지도사가 확인 후 연락드리겠습니다.', true);
-        } else {
-          setStatus('발송에 실패했습니다. 전화(043-294-0428) 또는 이메일(kmo5738@hyoyul.co.kr)로 문의해 주세요.', false);
-        }
-      }).catch(function () {
+        if (!res.ok) throw new Error('Formspree ' + res.status);
+        form.reset();
+        setStatus('문의가 접수되었습니다. 담당 경영지도사가 확인 후 연락드리겠습니다.', true);
+      }).catch(function (err) {
+        console.error(err);
         setStatus('발송에 실패했습니다. 전화(043-294-0428) 또는 이메일(kmo5738@hyoyul.co.kr)로 문의해 주세요.', false);
       }).finally(function () {
         if (btn) { btn.disabled = false; btn.textContent = '문의 보내기'; }
