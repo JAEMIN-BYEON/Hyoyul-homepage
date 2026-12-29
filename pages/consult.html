@@ -109,8 +109,7 @@
           <div class="info-row"><dt>오시는 길</dt><dd><a href="map.html">찾아오는길 안내 →</a></dd></div>
         </dl>
 
-        <!-- Formspree 연동: 폼 생성 후 아래 action의 FORMSPREE_ID를 실제 ID로 교체 -->
-        <form class="form" action="https://formspree.io/f/FORMSPREE_ID" method="POST">
+        <form class="form" action="https://formspree.io/f/xbgywzqo" method="POST">
           <div class="form-row">
             <div class="field"><label for="f-company">상호 <span class="req">*</span></label><input id="f-company" name="상호" type="text" required autocomplete="organization"></div>
             <div class="field"><label for="f-name">담당자명 <span class="req">*</span></label><input id="f-name" name="담당자명" type="text" required autocomplete="name"></div>
@@ -120,7 +119,7 @@
             <div class="field"><label for="f-topic">문의분야 <span class="req">*</span></label>
               <select id="f-topic" name="문의분야" required>
                 <option value="">선택해주세요</option>
-                <option>컨설팅 (전략&#8288;·마케팅&#8288;·재무&#8288;·인사조직&#8288;·BPR)</option><option>경영자문 (상시자문)</option><option>기업진단</option><option>기업인증</option><option>자금조달</option><option>기타</option>
+                <option value="컨설팅 (전략·마케팅·재무·인사조직·BPR)">컨설팅 (전략&#8288;·마케팅&#8288;·재무&#8288;·인사조직&#8288;·BPR)</option><option>경영자문 (상시자문)</option><option>기업진단</option><option>기업인증</option><option>자금조달</option><option>기타</option>
               </select>
             </div>
           </div>
@@ -129,9 +128,11 @@
           <input type="hidden" name="_subject" value="[홈페이지 상담문의] 새 문의가 접수되었습니다">
           <div class="agree-box">
             <p>수집 항목: 상호, 담당자명, 연락처, 문의분야, 문의 내용 / 이용 목적: 상담 문의 회신 / 보유 기간: 접수일부터 1년</p>
+            <p>국외 이전: 문의 접수와 이메일 전달을 위해 위 항목이 전송 시점에 미국의 Formspree, Inc.(team@formspree.io)로 이전되어 접수일부터 1년간 보관됩니다.</p>
             <p>동의를 거부할 수 있으며, 거부하시면 홈페이지 문의 접수가 제한됩니다. 이 경우 전화나 이메일로 문의해 주세요. 자세한 내용은 <a href="privacy.html">개인정보 처리방침</a>에서 확인할 수 있습니다.</p>
           </div>
-          <label class="agree"><input type="checkbox" required><span>개인정보 수집과 이용에 동의합니다. (필수)</span></label>
+          <label class="agree"><input type="checkbox" name="개인정보 수집·이용" value="동의" required><span>개인정보 수집과 이용에 동의합니다. (필수)</span></label>
+          <label class="agree"><input type="checkbox" name="개인정보 국외 이전" value="동의" required><span>개인정보의 국외 이전에 동의합니다. (필수)</span></label>
           <button class="btn-submit" type="submit">문의 보내기</button>
           <p class="form-status" role="status" aria-live="polite" hidden></p>
         </form>
