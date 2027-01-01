@@ -664,6 +664,7 @@ a.pro-card:hover { border-color: var(--navy); transform: translateY(-3px); box-s
 .att-page canvas { display: block; width: 100%; height: auto; }
 .att-more { display: block; margin: 0.9rem auto 0; padding: 0.7rem 1.6rem; border: 1px solid var(--navy); background: var(--surface); color: var(--navy); font: 600 0.9rem var(--sans); cursor: pointer; }
 .att-more:hover { background: var(--navy); color: #fff; }
+.notice-empty { padding: 1.6rem 1.2rem; }
 .att-note { margin: 0; color: var(--muted); font-size: 0.9rem; }
 @media (max-width: 640px) { .att { margin: 0 0.9rem 1.2rem; } .att-bar + .att-view { padding: 0.5rem; } }
 

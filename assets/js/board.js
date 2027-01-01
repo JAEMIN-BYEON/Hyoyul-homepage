@@ -93,6 +93,7 @@
     return b;
   };
   var drawList = function () {
+    if (!posts.length) { var none = document.createElement('li'); none.append(li('t', '아직 올린 글이 없습니다.')); $('bd-posts').replaceChildren(none); return; }
     $('bd-posts').replaceChildren.apply($('bd-posts'), posts.map(function (p) {
       var row = document.createElement('li');
       row.append(li('c', p.cat), li('t', p.title),
