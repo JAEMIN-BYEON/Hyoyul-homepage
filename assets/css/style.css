@@ -697,3 +697,4 @@ a.pro-card:hover { border-color: var(--navy); transform: translateY(-3px); box-s
 .bd-drop input { padding: 0; border: 0; background: none; }
 .bd-check { margin: 1.4rem 0 0; }
 @media (max-width: 640px) { .bd-posts li { flex-wrap: wrap; } .bd-posts .t { flex: 1 0 100%; order: -1; } .bd-posts .c { flex: 1; width: auto; } }
+#bd-status a { color: var(--navy); font-weight: 600; text-underline-offset: 3px; }

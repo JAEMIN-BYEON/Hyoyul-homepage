@@ -50,8 +50,17 @@ def attachment(f, title):
             % (kind, m.group(0), name, m.group(0), name))
 
 
+def rev(posts):
+    """글 전체의 지문. 글쓰기 화면이 배포가 끝났는지 확인할 때 쓴다(assets/js/board.js 의 rev 와 같은 계산)."""
+    h = 0
+    for p in posts:
+        for ch in "\n".join([p["id"], p["cat"], p["title"], p.get("body", "")] + [f["path"] + f.get("name", "") for f in p.get("files", [])]):
+            h = (h * 31 + ord(ch)) % 4294967296
+    return h
+
+
 def render(posts):
-    out = []
+    out = ["        <!-- rev:%d -->\n" % rev(posts)]
     for p in posts:
         if not ID.match(p["id"]):
             raise SystemExit("글 번호가 올바르지 않습니다: %r" % p["id"])
