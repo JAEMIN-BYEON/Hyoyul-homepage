@@ -3,7 +3,7 @@
    글쓰기 화면의 미리보기도 같은 함수를 쓴다(window.HyAttach.mount). */
 (function () {
   var BASE = new URL('vendor/pdfjs/', document.currentScript.src).href;
-  var FIRST = 3; // 처음에 보여 줄 쪽수
+  var FIRST = 20; // 처음에 이어서 보여 줄 쪽수. 화면에 가까워진 쪽만 그린다
   var lib;
 
   var el = function (tag, cls, text) {
@@ -118,9 +118,5 @@
   };
   window.HyAttach = { mount: mount };
 
-  document.querySelectorAll('.notice-list details').forEach(function (d) {
-    var run = function () { if (d.open) d.querySelectorAll('.att').forEach(mount); };
-    d.addEventListener('toggle', run);
-    run();
-  });
+  document.querySelectorAll('.column .att').forEach(mount);
 })();

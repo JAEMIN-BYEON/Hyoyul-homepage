@@ -22,7 +22,7 @@ FONT_CDN = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus
 
 pages = {}
 for f in ['index.html'] + sorted(glob.glob('pages/*.html')):
-    if f.endswith('insights-write.html'):  # 글쓰기 화면은 운영 사이트에서만 쓴다
+    if f.endswith('insights-write.html') or '/column-' in f:  # 글쓰기 화면과 칼럼 페이지는 운영 사이트에서만 쓴다
         continue
     html = open(f).read()
     # srcdoc iframe은 상대경로 폰트를 못 읽으므로 프리뷰에서만 CDN으로 대체

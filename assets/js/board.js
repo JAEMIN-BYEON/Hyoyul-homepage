@@ -70,13 +70,16 @@
       say(text);
       if (!link) return;
       var a = document.createElement('a');
-      a.href = 'insights.html' + (id ? '#' + id : ''); a.textContent = '인사이트에서 보기';
+      a.href = id ? 'column-' + id + '.html' : 'insights.html'; a.textContent = id ? '칼럼 보기' : '목록 보기';
       $('bd-status').append(' ', a);
     };
     var look = function () {
       if (me !== watching) return;
       fetch('insights.html', { cache: 'reload' }).then(function (r) { return r.text(); }).catch(function () { return ''; }).then(function (html) {
-        if (html.indexOf(mark) >= 0) tell(done, true);
+        if (html.indexOf(mark) >= 0) {
+          // 고친 글은 칼럼 페이지도 예전 화면이 남아 있을 수 있다
+          (id ? fetch('column-' + id + '.html', { cache: 'reload' }) : Promise.resolve()).catch(function () {}).then(function () { tell(done, true); });
+        }
         else if (Date.now() < until) setTimeout(look, 6000);
         else tell('저장은 되었지만 홈페이지 반영이 늦어지고 있습니다. 잠시 후 인사이트에서 확인해 주세요.', true);
       });
@@ -179,20 +182,21 @@
     to.append(line.slice(at));
   };
   var preview = function () {
-    var d = document.createElement('details'), s = document.createElement('summary');
-    d.open = true;
-    s.append(li('nd', $('bd-cat').value), li('nt', $('bd-title').value.trim()));
-    d.append(s);
+    var make = function (tag, cls) { var n = document.createElement(tag); n.className = cls; return n; };
+    var d = make('article', 'column'), head = make('header', 'col-head'), meta = make('p', 'col-meta'), h = document.createElement('h1'), text = make('div', 'col-body');
+    meta.append(li('', $('bd-cat').value));
+    h.textContent = $('bd-title').value.trim();
+    head.append(meta, h);
+    d.append(head, text);
     $('bd-body').value.trim().split(/\n\s*\n/).forEach(function (para) {
       if (!para.trim()) return;
       var p = document.createElement('p');
-      p.className = 'nb';
       para.trim().split('\n').forEach(function (line, i) { if (i) p.append(document.createElement('br')); rich(line.trim(), p); });
-      d.append(p);
+      text.append(p);
     });
     var atts = files.map(function (f) {
-      var a = document.createElement('div');
-      a.className = 'att'; a.dataset.kind = f.kind; a.dataset.src = f.url; a.dataset.name = f.name;
+      var a = make('div', 'att');
+      a.dataset.kind = f.kind; a.dataset.src = f.url; a.dataset.name = f.name;
       d.append(a);
       return a;
     });
