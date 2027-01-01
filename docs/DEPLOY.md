@@ -51,6 +51,9 @@ My가비아 → 도메인 → hyoyul.co.kr → 관리 → DNS 정보 → DNS 관
 - 화면: `pages/insights-write.html`. 인사이트 목록 오른쪽 아래의 작은 자물쇠로 들어간다. 검색에는 나오지 않는다.
 - 글은 `content/insights.json`, 첨부 파일은 `assets/insights/글번호/`에 저장된다. 배포할 때 `tools/build_insights.py`가 인사이트 페이지에 채운다. `pages/insights.html`의 글 목록은 직접 고치지 않는다.
 - 비밀번호 확인과 저장은 구글 Apps Script(`tools/board/Code.gs`)가 한다. 비밀번호와 GitHub 토큰은 스크립트 속성에만 두고 저장소에는 적지 않는다.
+- 연결: 2027-01-01. 웹 앱 주소는 `https://script.google.com/macros/s/AKfycby9U_OZwkYj22f9WdwoZWQPzZ9rHergyoXdp5ZXPoQVlCw-JWoefJcq_kcx86EcyiWC/exec` 이고 `pages/insights-write.html`의 `data-endpoint`에 들어 있다.
+- GitHub 토큰 `hyoyul-insights-board`는 2028-01-01에 만료된다. 그 전에 교체한다.
+- 글쓰기 화면이 `main`에 직접 커밋한다. 작업할 때는 `main`을 먼저 받고, `main`에 강제 푸시하지 않는다.
 - 비밀번호를 잊으면 스크립트 속성 `PASSWORD`를 새 값으로 고친다. 잠겼을 때는 `FAILS`, `LOCK_UNTIL`을 지운다.
 - GitHub 토큰이 만료되면 새로 만들어 `GITHUB_TOKEN`에 넣는다. 저장할 때 "저장소 연결 권한" 오류가 나오면 만료를 먼저 확인한다.
 - `Code.gs`를 고치면 Apps Script에서 "배포 관리 > 수정 > 새 버전"으로 배포해야 반영된다. 주소는 그대로다.
