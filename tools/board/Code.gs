@@ -14,7 +14,8 @@ var REPO = 'JAEMIN-BYEON/Hyoyul-homepage';
 var BRANCH = 'main';
 var DATA = 'content/insights.json';
 var DIR = 'assets/insights/';
-var CATS = ['경영전략', '마케팅', '상권분석', '인사조직', '재무', '정책자금', '기업인증', '자료'];
+/** 분야 목록은 content/insights.json 의 cats 에서 읽는다. 바꿀 때 이 코드를 다시 배포하지 않아도 된다. */
+var CATS = ['경영전략', '마케팅', '상권분석', '인사조직', '재무', '정책자금', '기업인증', '자료', '기타'];
 var MAX_BYTES = 15 * 1024 * 1024;
 var MAX_FILES = 10;
 var SESSION_SEC = 21600;
@@ -29,7 +30,10 @@ function doPost(e) {
     var q = JSON.parse(e.postData.contents);
     if (q.action === 'login') return json_(login_(q));
     if (!alive_(q.session)) return json_({ ok: false, code: 'auth', error: '로그인이 만료되었습니다. 비밀번호를 다시 입력해 주세요.' });
-    if (q.action === 'list') return json_({ ok: true, posts: read_(head_()).posts, cats: CATS });
+    if (q.action === 'list') {
+      var d = read_(head_());
+      return json_({ ok: true, posts: d.posts, cats: d.cats || CATS });
+    }
     if (q.action === 'upload') return json_(upload_(q));
     if (q.action === 'save') return json_(locked_(function () { return commit_(q, saveChange_); }));
     if (q.action === 'remove') return json_(locked_(function () { return commit_(q, removeChange_); }));
@@ -141,7 +145,7 @@ function saveChange_(q, data) {
   var title = String(p.title || '').replace(/\s+/g, ' ').trim();
   var body = String(p.body || '').replace(/\r\n?/g, '\n').trim();
   var files = p.files || [];
-  if (CATS.indexOf(p.cat) < 0) fail_('분야를 선택해 주세요.');
+  if ((data.cats || CATS).indexOf(p.cat) < 0) fail_('분야를 선택해 주세요.');
   if (!title || title.length > 100) fail_('제목은 100자 이내로 입력해 주세요.');
   if (body.length > 20000) fail_('본문은 20,000자까지 쓸 수 있습니다.');
   if (!body && !files.length) fail_('본문을 쓰거나 파일을 첨부해 주세요.');
