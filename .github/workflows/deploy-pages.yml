@@ -47,6 +47,9 @@ jobs:
         run: |
           mkdir _site
           cp -a index.html 404.html CNAME .nojekyll robots.txt sitemap.xml assets pages _site/
+      - name: Fill insights posts
+        # 글쓰기 화면이 올린 content/insights.json 을 인사이트 페이지에 채운다
+        run: python3 tools/build_insights.py _site/pages/insights.html
       - name: Inject sbiz365 keys
         env:
           SBIZ365_KEYS_JSON: ${{ secrets.SBIZ365_KEYS_JSON }}
@@ -55,7 +58,7 @@ jobs:
         # 주소에 배포 버전을 붙여, 바뀐 스타일이 브라우저에 남은 예전 파일로 보이지 않게 한다
         run: |
           v="${GITHUB_SHA::8}"
-          find _site -name '*.html' -exec sed -i "s#assets/css/style\.css\"#assets/css/style.css?v=$v\"#; s#assets/js/site\.js\"#assets/js/site.js?v=$v\"#" {} +
+          find _site -name '*.html' -exec sed -i "s#assets/css/style\.css\"#assets/css/style.css?v=$v\"#; s#assets/js/\(site\|attach\|board\)\.js\"#assets/js/\1.js?v=$v\"#" {} +
           grep -q "style.css?v=$v" _site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:

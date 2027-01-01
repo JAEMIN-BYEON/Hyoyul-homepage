@@ -9,6 +9,9 @@ CSS 안의 url("../img/…") 배경 이미지도 __IMG__ 토큰으로 바꿔야
 import re, os, glob, json, base64, mimetypes
 import subprocess, sys
 
+# 인사이트 글(content/insights.json)을 페이지에 채운다.
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_insights.py')], check=True)
+
 # 미리보기를 만들기 전에 줄바꿈 다듬기(tools/typeset.py)를 먼저 돌린다. 여러 번 돌려도 결과가 같다.
 subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'typeset.py')], check=True)
 
@@ -19,6 +22,8 @@ FONT_CDN = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus
 
 pages = {}
 for f in ['index.html'] + sorted(glob.glob('pages/*.html')):
+    if f.endswith('insights-write.html'):  # 글쓰기 화면은 운영 사이트에서만 쓴다
+        continue
     html = open(f).read()
     # srcdoc iframe은 상대경로 폰트를 못 읽으므로 프리뷰에서만 CDN으로 대체
     html = re.sub(r'<link rel="stylesheet" href="(?:\.\./)?assets/fonts/pretendard/pretendardvariable-dynamic-subset\.css">', FONT_CDN, html)
