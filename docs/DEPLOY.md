@@ -49,7 +49,7 @@ My가비아 → 도메인 → hyoyul.co.kr → 관리 → DNS 정보 → DNS 관
 ### 1-5. 인사이트 글쓰기 게시판
 
 - 화면: `pages/insights-write.html`. 인사이트 목록 오른쪽 아래의 작은 자물쇠로 들어간다. 검색에는 나오지 않는다.
-- 글은 `content/insights.json`, 첨부 파일은 `assets/insights/글번호/`에 저장된다. 배포할 때 `tools/build_insights.py`가 인사이트 페이지에 채운다. `pages/insights.html`의 글 목록은 직접 고치지 않는다.
+- 글은 `content/insights.json`, 첨부 파일은 `assets/insights/글번호/`에 저장된다. 배포할 때 `tools/build_insights.py`가 인사이트 목록과 칼럼 페이지(`pages/column-글번호.html`), 사이트맵을 만든다. 칼럼 페이지는 저장소에 올리지 않는다. `pages/insights.html`의 글 목록은 직접 고치지 않는다.
 - 글쓰기 화면의 분야는 `content/insights.json`의 `cats`에서 고친다.
 - 비밀번호 확인과 저장은 구글 Apps Script(`tools/board/Code.gs`)가 한다. 비밀번호와 GitHub 토큰은 스크립트 속성에만 두고 저장소에는 적지 않는다.
 - 연결: 2027-01-01. 웹 앱 주소는 `https://script.google.com/macros/s/AKfycby9U_OZwkYj22f9WdwoZWQPzZ9rHergyoXdp5ZXPoQVlCw-JWoefJcq_kcx86EcyiWC/exec` 이고 `pages/insights-write.html`의 `data-endpoint`에 들어 있다.

@@ -651,7 +651,7 @@ a.pro-card:hover { border-color: var(--navy); transform: translateY(-3px); box-s
 @media (min-width: 900px) { .callbar { display: none; } }
 
 /* ---------- 인사이트 첨부 ---------- */
-.att { margin: 0 1.2rem 1.4rem; font-size: 0.9rem; }
+.att { margin: 0 0 1.6rem; font-size: 0.9rem; }
 .att > a { color: var(--navy); font-weight: 600; }
 .att-bar { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 0.9rem; padding: 0.7rem 0.9rem; border: 1px solid var(--rule); border-bottom: 0; background: var(--surface); }
 .att-name { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
@@ -659,14 +659,14 @@ a.pro-card:hover { border-color: var(--navy); transform: translateY(-3px); box-s
 .att-open { margin-left: auto; color: var(--navy); font-size: 0.84rem; font-weight: 600; text-underline-offset: 3px; }
 .att-view img { display: block; max-width: 100%; border: 1px solid var(--rule); }
 .att-bar + .att-view { padding: 0.9rem; border: 1px solid var(--rule); background: var(--shade); }
-.att-pages { display: grid; gap: 0.9rem; max-width: 900px; margin: 0 auto; }
+.att-pages { display: grid; gap: 0.9rem; }
 .att-page { background: #fff; border: 1px solid var(--rule); color: var(--muted); text-align: center; }
 .att-page canvas { display: block; width: 100%; height: auto; }
 .att-more { display: block; margin: 0.9rem auto 0; padding: 0.7rem 1.6rem; border: 1px solid var(--navy); background: var(--surface); color: var(--navy); font: 600 0.9rem var(--sans); cursor: pointer; }
 .att-more:hover { background: var(--navy); color: #fff; }
 .notice-empty { padding: 1.6rem 1.2rem; }
 .att-note { margin: 0; color: var(--muted); font-size: 0.9rem; }
-@media (max-width: 640px) { .att { margin: 0 0.9rem 1.2rem; } .att-bar + .att-view { padding: 0.5rem; } }
+@media (max-width: 640px) { .att-bar + .att-view { padding: 0.4rem; } }
 
 /* ---------- 인사이트 글쓰기 ---------- */
 .bd-door { margin: 1rem 0 0; text-align: right; line-height: 1; }
@@ -699,3 +699,28 @@ a.pro-card:hover { border-color: var(--navy); transform: translateY(-3px); box-s
 .bd-check { margin: 1.4rem 0 0; }
 @media (max-width: 640px) { .bd-posts li { flex-wrap: wrap; } .bd-posts .t { flex: 1 0 100%; order: -1; } .bd-posts .c { flex: 1; width: auto; } }
 #bd-status a { color: var(--navy); font-weight: 600; text-underline-offset: 3px; }
+
+/* ---------- 경영칼럼 목록과 칼럼 페이지 ---------- */
+.notice-list .row { display: flex; gap: 1.4rem; align-items: baseline; padding: 1.15rem 1.2rem; border-bottom: 1px solid var(--rule-soft); background: var(--surface); text-decoration: none; transition: background 160ms ease; }
+.notice-list .row:hover { background: var(--paper); }
+.notice-list .row:hover .nt { color: var(--navy); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.notice-list .row time { margin-left: auto; flex: none; font-family: var(--mono); font-size: 0.78rem; color: var(--accent-text); }
+@media (max-width: 640px) { .notice-list .row { flex-wrap: wrap; gap: 0.15rem 1rem; padding: 1rem 0.9rem; } .notice-list .row .nd { flex: 1; } .notice-list .row .nt { order: 3; flex: 1 0 100%; } }
+.column .wrap { max-width: 980px; }
+.column { padding: clamp(2.6rem, 6vw, 4.5rem) 0; }
+.col-head { margin: 0 0 2rem; padding: 0 0 1.6rem; border-bottom: 2px solid var(--navy); }
+.col-meta { display: flex; gap: 1rem; margin: 0 0 0.7rem; font-size: 0.86rem; font-weight: 600; color: var(--accent-text); }
+.col-meta time { font-family: var(--mono); font-weight: 400; }
+.column h1 { margin: 0; font-size: clamp(1.5rem, 3.6vw, 2.15rem); font-weight: 800; line-height: 1.35; letter-spacing: -0.025em; overflow-wrap: anywhere; }
+.col-body { max-width: 72ch; margin: 0 0 2.2rem; font-size: 1.04rem; line-height: 1.9; }
+.col-body:empty { display: none; }
+.col-body p { margin: 0 0 1.3rem; }
+.col-body a { color: var(--navy); font-weight: 600; text-underline-offset: 3px; }
+.col-nav { margin: 3rem 0 0; }
+.col-near { margin: 0 0 1.8rem; border-top: 1px solid var(--rule); }
+.col-near a { display: flex; gap: 1.4rem; align-items: baseline; padding: 1rem 0.2rem; border-bottom: 1px solid var(--rule-soft); text-decoration: none; }
+.col-near span { flex: none; font-size: 0.82rem; color: var(--accent-text); }
+.col-near b { font-weight: 600; font-size: 0.96rem; min-width: 0; overflow-wrap: anywhere; }
+.col-near a:hover b { color: var(--navy); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.bd-view { border: 1px solid var(--rule); }
+.bd-view .column { padding: clamp(1.1rem, 4vw, 2.2rem); background: var(--surface); }
