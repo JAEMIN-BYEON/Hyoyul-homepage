@@ -52,6 +52,38 @@
     });
   };
 
+  /* ---------- 반영 확인 ---------- */
+  var rev = function () { // tools/build_insights.py 의 rev 와 같은 계산
+    var h = 0;
+    posts.forEach(function (p) {
+      Array.from([p.id, p.cat, p.title, p.body || ''].concat(p.files.map(function (f) { return f.path + (f.name || ''); })).join('\n'))
+        .forEach(function (ch) { h = (h * 31 + ch.codePointAt(0)) % 4294967296; });
+    });
+    return h;
+  };
+  // 배포가 끝날 때까지 인사이트 페이지를 다시 받는다. cache: 'reload' 라서 브라우저에 남은 예전 화면도 새것으로 바뀐다.
+  var watching = 0;
+  var watch = function (done, id) {
+    var me = ++watching, mark = 'rev:' + rev() + ' ', until = Date.now() + 5 * 60000;
+    var tell = function (text, link) {
+      if (me !== watching || views.list.hidden) return;
+      say(text);
+      if (!link) return;
+      var a = document.createElement('a');
+      a.href = 'insights.html' + (id ? '#' + id : ''); a.textContent = '인사이트에서 보기';
+      $('bd-status').append(' ', a);
+    };
+    var look = function () {
+      if (me !== watching) return;
+      fetch('insights.html', { cache: 'reload' }).then(function (r) { return r.text(); }).catch(function () { return ''; }).then(function (html) {
+        if (html.indexOf(mark) >= 0) tell(done, true);
+        else if (Date.now() < until) setTimeout(look, 6000);
+        else tell('저장은 되었지만 홈페이지 반영이 늦어지고 있습니다. 잠시 후 인사이트에서 확인해 주세요.', true);
+      });
+    };
+    setTimeout(look, 3000);
+  };
+
   /* ---------- 목록 ---------- */
   var li = function (cls, text) { var n = document.createElement('span'); n.className = cls; n.textContent = text; return n; };
   var button = function (text, label, fn) {
@@ -68,7 +100,7 @@
         button('삭제', p.title + ' 삭제', function (b) {
           if (!confirm('"' + p.title + '" 글을 삭제할까요?')) return;
           busy(b, '삭제 중…', function () {
-            return call('remove', { id: p.id }).then(function (r) { posts = r.posts; drawList(); say('삭제했습니다. 1~2분 뒤 홈페이지에서 사라집니다.'); });
+            return call('remove', { id: p.id }).then(function (r) { posts = r.posts; drawList(); say('삭제했습니다. 홈페이지에 반영하는 중입니다. 보통 1~2분 걸립니다.'); watch('삭제한 글이 홈페이지에서 사라졌습니다.'); });
           });
         }));
       return row;
@@ -198,7 +230,8 @@
       dirty = false;
       drawList();
       show('list');
-      say('게시했습니다. 1~2분 뒤 인사이트에 나타납니다.');
+      say('게시했습니다. 홈페이지에 반영하는 중입니다. 보통 1~2분 걸립니다.');
+      watch('인사이트에 반영되었습니다.', r.id);
     });
   };
 
