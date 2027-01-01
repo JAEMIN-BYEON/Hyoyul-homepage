@@ -73,6 +73,8 @@ def render(posts):
         for f in p.get("files", []):
             out.append(attachment(f, p["title"]))
         out.append("        </details>\n")
+    if not posts:
+        out.append('        <p class="att-note notice-empty">새로운 칼럼을 준비하고 있습니다.</p>\n')
     return "".join(out)
 
 
